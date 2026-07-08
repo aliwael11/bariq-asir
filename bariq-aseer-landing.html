@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بريق عسير | صيانة وتنظيف مكيفات وشحن فريون - أبها وخميس مشيط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-deep:#0D3B42;
+    --teal:#155861;
+    --teal-soft:#1C6E78;
+    --cyan:#28B4C4;
+    --cyan-dark:#1A8A97;
+    --copper:#D2793F;
+    --copper-dark:#AD5D28;
+    --frost:#F2FAFA;
+    --frost-dim:#E1EEEF;
+    --ink:#12242A;
+    --white:#FFFFFF;
+    --steel:#5C7A80;
+    --steel-light:#A8CBCE;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Tajawal',sans-serif; background:var(--frost); color:var(--ink); overflow-x:hidden;}
+  img,svg{display:block; max-width:100%;}
+  .display{font-family:'Baloo Bhaijaan 2',sans-serif;}
+  .mono{font-family:'IBM Plex Sans Arabic',sans-serif;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit; border:none; cursor:pointer; background:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- cool bg ---------- */
+  .cool-bg{
+    background:radial-gradient(circle at 15% 20%, rgba(40,180,196,.16), transparent 45%),
+               radial-gradient(circle at 85% 80%, rgba(40,180,196,.1), transparent 40%),
+               var(--teal-deep);
+    position:relative;
+  }
+  .calib{position:absolute; width:16px; height:16px; z-index:3;}
+  .calib::before{content:""; position:absolute; inset:0; border:1.5px solid var(--cyan); border-radius:50%; opacity:.7;}
+  .calib::after{content:""; position:absolute; top:50%; left:50%; width:6px; height:1.5px; background:var(--cyan); transform:translate(-50%,-50%); opacity:.7;}
+  .calib.tl{top:20px; right:20px;} .calib.tr{top:20px; left:20px;}
+  .calib.bl{bottom:20px; right:20px;} .calib.br{bottom:20px; left:20px;}
+
+  .frost-dot{position:absolute; border-radius:50%; background:var(--cyan); opacity:.35; animation:floaty 6s ease-in-out infinite;}
+  @keyframes floaty{0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);}}
+  @media (prefers-reduced-motion: reduce){.frost-dot{animation:none;}}
+
+  /* ---------- gauge divider ---------- */
+  .gauge-divider{display:flex; align-items:center; gap:14px; padding:10px 0;}
+  .gauge-divider .g-line{flex:1; height:1px; background:var(--steel-light); position:relative;}
+  .gauge-divider .g-line::before{
+    content:""; position:absolute; top:50%; right:0; width:6px; height:6px; border-radius:50%;
+    border:1.5px solid var(--cyan-dark); transform:translateY(-50%); background:var(--frost);
+  }
+  .gauge-divider .g-label{font-family:'IBM Plex Sans Arabic'; font-size:12.5px; color:var(--steel); white-space:nowrap; letter-spacing:.02em;}
+  .gauge-divider.on-dark .g-line{background:rgba(168,203,206,.35);}
+  .gauge-divider.on-dark .g-line::before{border-color:var(--cyan); background:var(--teal-deep);}
+  .gauge-divider.on-dark .g-label{color:var(--steel-light);}
+
+  /* ---------- header ---------- */
+  header{position:fixed; inset:0 0 auto 0; z-index:50; background:rgba(13,59,66,.94); backdrop-filter:blur(6px); border-bottom:1px solid rgba(168,203,206,.18);}
+  nav{display:flex; align-items:center; justify-content:space-between; padding:14px 28px; max-width:1180px; margin:0 auto; gap:18px;}
+  .logo{display:flex; align-items:center; gap:10px;}
+  .logo-mark{width:36px; height:36px; flex:none;}
+  .logo-text{color:var(--white); font-size:19px; font-weight:700; font-family:'Baloo Bhaijaan 2';}
+  .logo-text span{color:var(--cyan);}
+  .nav-links{display:flex; align-items:center; gap:26px;}
+  .nav-links a{color:var(--steel-light); font-size:14.5px; font-weight:500; transition:color .2s;}
+  .nav-links a:hover{color:var(--white);}
+  .nav-actions{display:flex; align-items:center; gap:10px;}
+  .nav-call{
+    display:flex; align-items:center; gap:8px; background:var(--copper); color:var(--white);
+    font-family:'IBM Plex Sans Arabic'; font-weight:600; font-size:14px; padding:10px 16px; border-radius:30px;
+    transition:background .2s, transform .15s;
+  }
+  .nav-call:hover{background:#e88a4f; transform:translateY(-1px);}
+  .nav-wa{
+    width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.08); border:1px solid rgba(168,203,206,.3);
+    display:flex; align-items:center; justify-content:center; transition:background .2s;
+  }
+  .nav-wa:hover{background:#25D366; border-color:#25D366;}
+  .nav-wa svg{width:19px; height:19px;}
+  .burger{display:none; flex-direction:column; gap:5px; width:24px;}
+  .burger span{height:2px; background:var(--white); width:100%; display:block;}
+  .mobile-panel{display:none; flex-direction:column; gap:16px; background:var(--teal-deep); padding:18px 28px 24px; border-top:1px solid rgba(168,203,206,.18);}
+  .mobile-panel a{color:var(--steel-light); font-size:15px;}
+  .mobile-panel.open{display:flex;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:150px 0 80px; position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 1fr; gap:36px; align-items:center; max-width:1180px; margin:0 auto; padding:0 28px; position:relative; z-index:2;}
+  .eyebrow{display:inline-flex; align-items:center; gap:10px; font-family:'IBM Plex Sans Arabic'; font-size:13px; color:var(--cyan); letter-spacing:.05em; margin-bottom:20px;}
+  .eyebrow::before{content:""; width:24px; height:1px; background:var(--cyan);}
+  h1{font-family:'Baloo Bhaijaan 2'; color:var(--white); font-size:clamp(32px,4.4vw,54px); line-height:1.28; font-weight:700; margin-bottom:20px;}
+  h1 em{color:var(--cyan); font-style:normal;}
+  .hero-sub{color:var(--steel-light); font-size:16.5px; line-height:1.9; max-width:500px; margin-bottom:14px;}
+  .hero-tags{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px;}
+  .hero-tag{font-family:'IBM Plex Sans Arabic'; font-size:12.5px; color:var(--steel-light); border:1px solid rgba(168,203,206,.3); padding:6px 13px; border-radius:20px;}
+  .btn-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{display:inline-flex; align-items:center; gap:9px; padding:14px 28px; border-radius:8px; font-weight:700; font-size:15px; transition:transform .15s, background .2s, border-color .2s;}
+  .btn-primary{background:var(--copper); color:var(--white);}
+  .btn-primary:hover{transform:translateY(-2px); background:#e88a4f;}
+  .btn-wa{background:#25D366; color:#fff;}
+  .btn-wa:hover{transform:translateY(-2px); background:#2fe373;}
+  .btn svg{width:18px; height:18px;}
+
+  .hero-art{position:relative; display:flex; justify-content:center;}
+  .hero-art svg{width:100%; max-width:420px; height:auto;}
+  .needle{transform-origin:170px 190px; animation:sweep 3s ease-in-out forwards;}
+  @keyframes sweep{0%{transform:rotate(-55deg);} 55%{transform:rotate(-55deg);} 100%{transform:rotate(56deg);}}
+  .fade-in{opacity:0; animation:fadeIn .6s ease forwards;}
+  @keyframes fadeIn{to{opacity:1;}}
+  @media (prefers-reduced-motion: reduce){
+    .needle{animation:none; transform:rotate(56deg);}
+    .fade-in{animation:none; opacity:1;}
+  }
+
+  /* ---------- stat plate ---------- */
+  .plate-section{background:var(--teal-deep); padding-bottom:64px;}
+  .plate{background:var(--teal); border:1px solid rgba(168,203,206,.2); border-radius:14px; display:grid; grid-template-columns:repeat(4,1fr); overflow:hidden;}
+  .stat{padding:30px 18px; text-align:center; border-right:1px solid rgba(168,203,206,.16);}
+  .stat:last-child{border-right:none;}
+  .stat-num{color:var(--cyan); font-family:'Baloo Bhaijaan 2'; font-weight:700; font-size:clamp(24px,2.8vw,34px); line-height:1;}
+  .stat-label{color:var(--steel-light); font-family:'IBM Plex Sans Arabic'; font-size:12.5px; margin-top:8px;}
+
+  /* ---------- generic section ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:620px; margin-bottom:50px;}
+  .section-head.center{margin-inline:auto; text-align:center;}
+  .tag{font-family:'IBM Plex Sans Arabic'; font-size:12.5px; color:var(--copper-dark); letter-spacing:.06em; margin-bottom:12px; display:block;}
+  h2{font-family:'Baloo Bhaijaan 2'; font-weight:700; font-size:clamp(24px,3.2vw,36px); color:var(--ink); line-height:1.3;}
+  .section-desc{color:var(--steel); font-size:15.5px; line-height:1.85; margin-top:12px;}
+
+  /* ---------- services ---------- */
+  .services{background:var(--frost);}
+  .service-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .service-card{background:var(--white); border:1px solid rgba(92,122,128,.16); border-radius:12px; padding:28px 24px; transition:transform .2s, border-color .2s, box-shadow .2s;}
+  .service-card:hover{transform:translateY(-4px); border-color:var(--cyan); box-shadow:0 12px 30px rgba(20,88,97,.08);}
+  .service-icon{width:42px; height:42px; margin-bottom:16px; border-radius:10px; background:var(--frost-dim); display:flex; align-items:center; justify-content:center;}
+  .service-icon svg{width:24px; height:24px;}
+  .service-card h3{font-family:'Baloo Bhaijaan 2'; font-size:18px; font-weight:600; margin-bottom:9px;}
+  .service-card p{color:var(--steel); font-size:14px; line-height:1.8;}
+
+  /* ---------- process ---------- */
+  .process{background:var(--teal-deep);}
+  .process .tag{color:var(--cyan);}
+  .process .section-head h2{color:var(--white);}
+  .process .section-desc{color:var(--steel-light);}
+  .proc-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  .proc-step{background:var(--teal); border-radius:12px; padding:26px 22px; position:relative; border:1px solid rgba(168,203,206,.16);}
+  .proc-num{
+    width:38px; height:38px; border-radius:50%; background:var(--teal-deep); border:1px solid var(--cyan); color:var(--cyan);
+    font-family:'IBM Plex Sans Arabic'; font-weight:600; font-size:13px; display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+  }
+  .proc-step h3{color:var(--white); font-family:'Baloo Bhaijaan 2'; font-size:17px; margin-bottom:9px;}
+  .proc-step p{color:var(--steel-light); font-size:13.5px; line-height:1.8;}
+
+  /* ---------- coverage ---------- */
+  .coverage{background:var(--frost);}
+  .cov-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px;}
+  .cov-card{background:var(--white); border:1px solid rgba(92,122,128,.16); border-radius:12px; padding:30px 28px; display:flex; gap:18px; align-items:flex-start;}
+  .cov-icon{width:50px; height:50px; border-radius:50%; background:var(--frost-dim); display:flex; align-items:center; justify-content:center; flex:none;}
+  .cov-icon svg{width:26px; height:26px; color:var(--cyan-dark);}
+  .cov-card h3{font-family:'Baloo Bhaijaan 2'; font-size:19px; margin-bottom:8px;}
+  .cov-card p{color:var(--steel); font-size:14.5px; line-height:1.8;}
+
+  /* ---------- testimonials ---------- */
+  .testi{background:var(--teal-deep);}
+  .testi .tag{color:var(--cyan);}
+  .testi .section-head h2{color:var(--white);}
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .testi-card{background:var(--teal); border:1px solid rgba(168,203,206,.18); border-radius:12px; padding:26px 22px;}
+  .testi-quote{color:var(--frost); font-size:14.5px; line-height:1.9; margin-bottom:18px;}
+  .testi-who{display:flex; align-items:center; gap:12px;}
+  .testi-avatar{width:36px; height:36px; border-radius:50%; background:var(--cyan); color:var(--teal-deep); display:flex; align-items:center; justify-content:center; font-weight:700; font-family:'Baloo Bhaijaan 2'; font-size:14px; flex:none;}
+  .testi-name{color:var(--white); font-size:14px; font-weight:600;}
+  .testi-role{color:var(--steel-light); font-size:12px; font-family:'IBM Plex Sans Arabic';}
+
+  /* ---------- final cta ---------- */
+  .final-cta{background:var(--frost); text-align:center;}
+  .cta-panel{
+    background:linear-gradient(135deg, var(--teal-deep), var(--teal));
+    border-radius:20px; padding:60px 40px; position:relative; overflow:hidden;
+  }
+  .cta-panel::before{content:""; position:absolute; inset:0; background:radial-gradient(circle at 80% 20%, rgba(40,180,196,.25), transparent 50%);}
+  .cta-panel h2{color:var(--white); position:relative; z-index:1;}
+  .cta-panel p{color:var(--steel-light); margin-top:12px; font-size:15.5px; position:relative; z-index:1;}
+  .cta-number{
+    font-family:'IBM Plex Sans Arabic'; color:var(--cyan); font-size:clamp(26px,3.4vw,38px); font-weight:600;
+    margin:26px 0 30px; letter-spacing:.03em; position:relative; z-index:1; direction:ltr; display:inline-block;
+  }
+  .cta-panel .btn-row{justify-content:center; position:relative; z-index:1;}
+  .cta-hours{margin-top:20px; color:var(--steel-light); font-size:13px; font-family:'IBM Plex Sans Arabic'; position:relative; z-index:1;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--teal-deep); padding:56px 0 26px; border-top:1px solid rgba(168,203,206,.18);}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:36px; margin-bottom:36px;}
+  .foot-about p{color:var(--steel-light); font-size:13.5px; line-height:1.9; margin-top:14px; max-width:280px;}
+  .foot-col h4{color:var(--white); font-family:'IBM Plex Sans Arabic'; font-size:14px; margin-bottom:15px;}
+  .foot-col a{display:block; color:var(--steel-light); font-size:13.5px; margin-bottom:9px; transition:color .2s;}
+  .foot-col a:hover{color:var(--cyan);}
+  .foot-bottom{border-top:1px solid rgba(168,203,206,.14); padding-top:20px; display:flex; justify-content:space-between; color:var(--steel-light); font-size:12.5px; flex-wrap:wrap; gap:10px;}
+
+  /* ---------- sticky float buttons ---------- */
+  .float-actions{position:fixed; bottom:22px; left:22px; z-index:60; display:flex; flex-direction:column; gap:12px;}
+  .float-btn{width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(0,0,0,.25); transition:transform .15s;}
+  .float-btn:hover{transform:scale(1.08);}
+  .float-btn.wa{background:#25D366;}
+  .float-btn.call{background:var(--copper);}
+  .float-btn svg{width:24px; height:24px; color:#fff;}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1; transform:none; transition:none;}}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-art{order:-1; margin-bottom:10px;}
+    .hero-art svg{max-width:300px;}
+    .plate{grid-template-columns:repeat(2,1fr);}
+    .stat{border-bottom:1px solid rgba(168,203,206,.16);}
+    .service-grid, .testi-grid{grid-template-columns:repeat(2,1fr);}
+    .proc-grid{grid-template-columns:repeat(2,1fr);}
+    .cov-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    .burger{display:flex;}
+  }
+  @media (max-width:600px){
+    .service-grid, .testi-grid, .proc-grid, .foot-grid{grid-template-columns:1fr;}
+    .hero{padding:130px 0 50px;}
+    .cta-panel{padding:44px 22px;}
+    .nav-call span.txt{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="17" stroke="#28B4C4" stroke-width="2"/>
+        <path d="M20 20L28 13" stroke="#D2793F" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="2.6" fill="#28B4C4"/>
+      </svg>
+      <span class="logo-text">بريق <span>عسير</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#services">خدماتنا</a></li>
+      <li><a href="#process">مراحل الصيانة</a></li>
+      <li><a href="#coverage">مناطق التغطية</a></li>
+      <li><a href="#testimonials">آراء العملاء</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="tel:+966552538278" class="nav-call">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 4h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 014 6a2 2 0 012-2z" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span class="txt mono" style="direction:ltr">055 253 8278</span>
+      </a>
+      <a href="https://wa.me/966552538278" target="_blank" rel="noopener" class="nav-wa" aria-label="واتساب">
+        <svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3 9 3 16c0 2.4.7 4.7 1.9 6.6L3 29l6.6-1.8A13 13 0 0016 29c7 0 13-6 13-13S23 3 16 3zm0 23.6c-2.2 0-4.3-.6-6.1-1.7l-.4-.3-3.7 1 1-3.6-.3-.4A10.6 10.6 0 015.4 16c0-5.8 4.8-10.6 10.6-10.6S26.6 10.2 26.6 16 21.8 26.6 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2s-.9 1-1.1 1.2c-.2.2-.4.2-.7.1-1.7-.8-2.8-1.4-3.9-3.2-.3-.5.3-.5.8-1.6.1-.2 0-.4-.1-.6-.1-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.7.4-.2.2-.9.9-.9 2.3s1 2.7 1.1 2.9c.1.2 1.9 3 4.7 4.1 2.3.9 2.7.7 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.4z"/></svg>
+      </a>
+    </div>
+    <button class="burger" id="burgerBtn" aria-label="فتح القائمة"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-panel" id="mobilePanel">
+    <a href="#services">خدماتنا</a>
+    <a href="#process">مراحل الصيانة</a>
+    <a href="#coverage">مناطق التغطية</a>
+    <a href="#testimonials">آراء العملاء</a>
+    <a href="tel:+966552538278" class="nav-call" style="width:fit-content;"><span class="mono" style="direction:ltr">055 253 8278</span></a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero cool-bg">
+  <span class="calib tl"></span><span class="calib tr"></span><span class="calib bl"></span><span class="calib br"></span>
+  <span class="frost-dot" style="width:8px;height:8px;top:22%;right:8%;animation-delay:0s"></span>
+  <span class="frost-dot" style="width:5px;height:5px;top:65%;right:14%;animation-delay:1.2s"></span>
+  <span class="frost-dot" style="width:6px;height:6px;top:40%;left:6%;animation-delay:2.1s"></span>
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">صيانة وتنظيف مكيفات · شحن فريون معتمد</span>
+      <h1>المكيف يرجع يبرّد<br>من <em>أول زيارة</em></h1>
+      <p class="hero-sub">
+        بريق عسير بتقدّم تنظيف وصيانة وشحن فريون للمكيفات في أبها وخميس مشيط،
+        بفني معتمد يفحص المشكلة الحقيقية قبل أي تعبئة غاز، ويوصلك في نفس اليوم.
+      </p>
+      <div class="hero-tags">
+        <span class="hero-tag">📍 أبها</span>
+        <span class="hero-tag">📍 خميس مشيط</span>
+        <span class="hero-tag">⚡ خدمة نفس اليوم</span>
+      </div>
+      <div class="btn-row">
+        <a href="tel:+966552538278" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6 4h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 014 6a2 2 0 012-2z" stroke="#fff" stroke-width="1.8"/></svg>
+          اتصل الآن
+        </a>
+        <a href="https://wa.me/966552538278" target="_blank" rel="noopener" class="btn btn-wa">
+          <svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3 9 3 16c0 2.4.7 4.7 1.9 6.6L3 29l6.6-1.8A13 13 0 0016 29c7 0 13-6 13-13S23 3 16 3zm0 23.6c-2.2 0-4.3-.6-6.1-1.7l-.4-.3-3.7 1 1-3.6-.3-.4A10.6 10.6 0 015.4 16c0-5.8 4.8-10.6 10.6-10.6S26.6 10.2 26.6 16 21.8 26.6 16 26.6z"/></svg>
+          واتساب
+        </a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 340 300" fill="none">
+        <!-- faint mountains -->
+        <path d="M0 230 L60 160 L110 210 L170 130 L230 200 L280 150 L340 230 V300 H0 Z" fill="#155861" opacity="0.55"/>
+        <path d="M0 250 L90 190 L150 240 L210 170 L340 250 V300 H0 Z" fill="#0D3B42" opacity="0.7"/>
+        <!-- gauge zones -->
+        <path d="M40 190 A130 130 0 0 1 105 77.4" stroke="#E4574B" stroke-width="16" stroke-linecap="round"/>
+        <path d="M105 77.4 A130 130 0 0 1 235 77.4" stroke="#E9A23B" stroke-width="16" stroke-linecap="round"/>
+        <path d="M235 77.4 A130 130 0 0 1 300 190" stroke="#28B4C4" stroke-width="16" stroke-linecap="round"/>
+        <!-- ticks -->
+        <g stroke="#A8CBCE" stroke-width="1.4" opacity="0.6">
+          <line x1="40" y1="190" x2="52" y2="190"/>
+          <line x1="170" y1="50" x2="170" y2="63"/>
+          <line x1="300" y1="190" x2="288" y2="190"/>
+        </g>
+        <!-- needle -->
+        <g class="needle">
+          <line x1="170" y1="190" x2="170" y2="80" stroke="#F2FAFA" stroke-width="4" stroke-linecap="round"/>
+          <line x1="170" y1="190" x2="170" y2="80" stroke="#D2793F" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+        <circle cx="170" cy="190" r="10" fill="#0D3B42" stroke="#28B4C4" stroke-width="2"/>
+        <text x="70" y="225" fill="#A8CBCE" font-size="11" font-family="IBM Plex Sans Arabic" class="fade-in" style="animation-delay:2.4s">تسريب</text>
+        <text x="150" y="45" fill="#A8CBCE" font-size="11" font-family="IBM Plex Sans Arabic" class="fade-in" style="animation-delay:2.5s">يحتاج شحن</text>
+        <text x="240" y="225" fill="#28B4C4" font-size="11" font-family="IBM Plex Sans Arabic" class="fade-in" style="animation-delay:2.6s">أداء مثالي</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="plate-section cool-bg">
+  <div class="wrap">
+    <div class="plate reveal">
+      <div class="stat"><div class="stat-num">+9</div><div class="stat-label mono">سنوات خبرة</div></div>
+      <div class="stat"><div class="stat-num">+3500</div><div class="stat-label mono">عميل في عسير</div></div>
+      <div class="stat"><div class="stat-num">نفس اليوم</div><div class="stat-label mono">خدمة الطوارئ</div></div>
+      <div class="stat"><div class="stat-num">3 أشهر</div><div class="stat-label mono">ضمان على الشحن</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">خدماتنا</span>
+      <h2>كل خدمات المكيفات، بفني واحد يفهم المشكلة قبل يحلّها</h2>
+      <p class="section-desc">مش كل مكيف واقف يحتاج شحن غاز، وأحيانًا يكون تسريب أو اتساخ. بنفحص الأول، وبعدين نحدد الحل الصحيح.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="6" rx="2" stroke="#28B4C4" stroke-width="1.8"/><path d="M6 12v2M10 12v3M14 12v2M18 12v3" stroke="#D2793F" stroke-width="1.6"/></svg></div>
+        <h3>تنظيف مكيفات</h3>
+        <p>غسيل بالبخار للمكثف والمبخر للسبليت والشباك والكاسيت، لإزالة الأتربة والروائح واستعادة قوة التبريد.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#28B4C4" stroke-width="1.8"/><path d="M12 8v4l3 2" stroke="#D2793F" stroke-width="1.8"/></svg></div>
+        <h3>شحن وتعبئة فريون</h3>
+        <p>تعبئة غاز R22 أو R410A بالكمية المحددة بميزان الضغط، بعد التأكد من عدم وجود تسريب.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h4l2-6 4 12 2-6h4" stroke="#28B4C4" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h3>كشف تسريب الغاز</h3>
+        <p>جهاز كشف تسرب دقيق قبل أي شحن، لتفادي تكرار المشكلة وضياع الغاز بعد فترة قصيرة من التعبئة.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#28B4C4" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="#D2793F" stroke-width="1.6"/></svg></div>
+        <h3>صيانة دورية</h3>
+        <p>عقود صيانة سنوية للمنازل والمكاتب والمحلات، بزيارات دورية تمنع الأعطال قبل حصولها.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v4M5 8l2.5 2.5M19 8l-2.5 2.5M4 15h16M8 20h8" stroke="#28B4C4" stroke-width="1.8"/></svg></div>
+        <h3>تركيب مكيفات جديدة</h3>
+        <p>تركيب فني بالمعايير الصحيحة للوحدة الداخلية والخارجية، لضمان كفاءة تبريد وعمر أطول للجهاز.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" stroke="#D2793F" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <h3>صيانة طارئة (نفس اليوم)</h3>
+        <p>فني في نفس اليوم في أبها وخميس مشيط لحالات التعطل المفاجئ، خصوصًا في أيام الحر الشديد.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="gauge-divider on-dark reveal" style="margin-bottom:36px;">
+      <span class="g-line"></span>
+      <span class="g-label">قبل الصيانة 32° خارجي ← بعد الصيانة 18° داخلي</span>
+      <span class="g-line"></span>
+    </div>
+    <div class="section-head reveal">
+      <span class="tag mono">مراحل الصيانة</span>
+      <h2>أربع مراحل ثابتة، مش شحن غاز على العمياني</h2>
+      <p class="section-desc">كل زيارة بتمر بنفس الخطوات، عشان الحل يكون دائم مش مؤقت لأسبوع بعد الزيارة.</p>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-step reveal">
+        <div class="proc-num">01</div>
+        <h3>الفحص والتشخيص</h3>
+        <p>فحص الوحدة الداخلية والخارجية لتحديد سبب المشكلة الحقيقي: تسريب، اتساخ، أو ضعف شحن.</p>
+      </div>
+      <div class="proc-step reveal">
+        <div class="proc-num">02</div>
+        <h3>التنظيف والتحضير</h3>
+        <p>تنظيف المكثف والمبخر والفلاتر قبل أي تعبئة غاز، لأن الاتساخ وحده يضعف التبريد بشكل كبير.</p>
+      </div>
+      <div class="proc-step reveal">
+        <div class="proc-num">03</div>
+        <h3>الشحن بالفريون</h3>
+        <p>تعبئة الغاز بالكمية المحددة بميزان الضغط، حسب نوع الوحدة وحجم الحمل المطلوب.</p>
+      </div>
+      <div class="proc-step reveal">
+        <div class="proc-num">04</div>
+        <h3>الفحص النهائي والضمان</h3>
+        <p>تشغيل تجريبي وقياس درجة التبريد الفعلية، مع ضمان مكتوب على الشحن لمدة 3 أشهر.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE -->
+<section class="coverage" id="coverage">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">مناطق التغطية</span>
+      <h2>نغطي أبها وخميس مشيط بالكامل</h2>
+    </div>
+    <div class="cov-grid">
+      <div class="cov-card reveal">
+        <div class="cov-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9" r="2.4" stroke="currentColor" stroke-width="1.4"/></svg></div>
+        <div>
+          <h3>أبها</h3>
+          <p>نغطي جميع أحياء أبها، مع فني يوصلك في نفس اليوم لأي طلب صيانة أو تنظيف أو شحن فريون.</p>
+        </div>
+      </div>
+      <div class="cov-card reveal">
+        <div class="cov-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9" r="2.4" stroke="currentColor" stroke-width="1.4"/></svg></div>
+        <div>
+          <h3>خميس مشيط</h3>
+          <p>خدمة كاملة في خميس مشيط لكل أحيائها، للمنازل والمكاتب والمحلات التجارية.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi" id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag mono">آراء العملاء</span>
+      <h2 style="color:#F2FAFA">كلام من عملاء في أبها وخميس مشيط</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <p class="testi-quote">"المكيف كان يبرد ببطء من سنة، فحصوه واتضح إنه تسريب مش نقص شحن عادي. حلوها من الأساس."</p>
+        <div class="testi-who"><div class="testi-avatar">أ.ف</div><div><div class="testi-name">أبو فيصل</div><div class="testi-role">أبها</div></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <p class="testi-quote">"اتصلت الصبح، والفني وصل بعد الظهر بنفس اليوم. سعر واضح قبل ما يبدأ، بدون أي مفاجآت."</p>
+        <div class="testi-who"><div class="testi-avatar">س.ق</div><div><div class="testi-name">سارة القحطاني</div><div class="testi-role">خميس مشيط</div></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <p class="testi-quote">"عندي 6 مكيفات في المحل، عملوا عقد صيانة سنوي، وبقيت مطمن إنهم يتابعوا بدون ما أتصل كل مرة."</p>
+        <div class="testi-who"><div class="testi-avatar">ع.ع</div><div><div class="testi-name">علي عسيري</div><div class="testi-role">أبها</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="wrap">
+    <div class="cta-panel reveal">
+      <span class="tag mono" style="color:#28B4C4">تواصل معنا</span>
+      <h2>مكيفك محتاج فني دلوقتي؟</h2>
+      <p>اتصل أو راسلنا على واتساب، وفني بريق عسير يوصلك في نفس اليوم في أبها وخميس مشيط.</p>
+      <div class="cta-number">055 253 8278</div>
+      <div class="btn-row">
+        <a href="tel:+966552538278" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6 4h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 014 6a2 2 0 012-2z" stroke="#fff" stroke-width="1.8"/></svg>
+          اتصل الآن
+        </a>
+        <a href="https://wa.me/966552538278" target="_blank" rel="noopener" class="btn btn-wa">
+          <svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3 9 3 16c0 2.4.7 4.7 1.9 6.6L3 29l6.6-1.8A13 13 0 0016 29c7 0 13-6 13-13S23 3 16 3zm0 23.6c-2.2 0-4.3-.6-6.1-1.7l-.4-.3-3.7 1 1-3.6-.3-.4A10.6 10.6 0 015.4 16c0-5.8 4.8-10.6 10.6-10.6S26.6 10.2 26.6 16 21.8 26.6 16 26.6z"/></svg>
+          واتساب
+        </a>
+      </div>
+      <p class="cta-hours">خدمة يومية من 8 صباحًا حتى 11 مساءً — وخدمة طوارئ خارج هذه الأوقات في الحالات العاجلة</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <div class="logo"><span class="logo-text">بريق <span>عسير</span></span></div>
+        <p>صيانة وتنظيف مكيفات وشحن فريون في أبها وخميس مشيط، بفني معتمد وضمان مكتوب على كل خدمة.</p>
+      </div>
+      <div class="foot-col">
+        <h4>الخدمات</h4>
+        <a href="#services">تنظيف مكيفات</a>
+        <a href="#services">شحن فريون</a>
+        <a href="#services">صيانة دورية</a>
+        <a href="#services">صيانة طارئة</a>
+      </div>
+      <div class="foot-col">
+        <h4>تواصل معنا</h4>
+        <a href="tel:+966552538278" class="mono" style="direction:ltr; display:inline-block">055 253 8278</a>
+        <a href="https://wa.me/966552538278" target="_blank" rel="noopener">واتساب</a>
+        <a href="#coverage">أبها · خميس مشيط</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 بريق عسير — جميع الحقوق محفوظة</span>
+      <span class="mono">صيانة معتمدة لمكيفات المنازل والمحلات</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float-actions">
+  <a href="https://wa.me/966552538278" target="_blank" rel="noopener" class="float-btn wa" aria-label="واتساب">
+    <svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3 9 3 16c0 2.4.7 4.7 1.9 6.6L3 29l6.6-1.8A13 13 0 0016 29c7 0 13-6 13-13S23 3 16 3zm0 23.6c-2.2 0-4.3-.6-6.1-1.7l-.4-.3-3.7 1 1-3.6-.3-.4A10.6 10.6 0 015.4 16c0-5.8 4.8-10.6 10.6-10.6S26.6 10.2 26.6 16 21.8 26.6 16 26.6z"/></svg>
+  </a>
+  <a href="tel:+966552538278" class="float-btn call" aria-label="اتصال">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M6 4h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 014 6a2 2 0 012-2z" stroke="#fff" stroke-width="1.8"/></svg>
+  </a>
+</div>
+
+<script>
+  const burger = document.getElementById('burgerBtn');
+  const panel = document.getElementById('mobilePanel');
+  burger.addEventListener('click', () => panel.classList.toggle('open'));
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => panel.classList.remove('open')));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
